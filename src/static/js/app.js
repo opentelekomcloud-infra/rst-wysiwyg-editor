@@ -1872,4 +1872,9 @@
   fetchJSON("/api/detect-proxy").then(({ d }) => {
     if (d.proxy && !$("proxy").value) $("proxy").value = d.proxy;
   }).catch(() => {});
+
+  // Show the release version in the footer.
+  fetchJSON("/api/version").then(({ d }) => {
+    if (d.version) $("app-version").textContent = "v" + d.version;
+  }).catch(() => {});
 })();
