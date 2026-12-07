@@ -705,9 +705,12 @@ check("work-root endpoint", r.status_code == 200 and os.path.isabs(r.get_json()[
       r.get_json())
 
 # /api/version returns the release version; the UI footer carries it + copyright.
+# Local / dev runs (no build arg) report "dev"; Docker images get the tag via
+# the APP_VERSION build arg (RST_APP_VERSION env).
 r = client.get("/api/version")
 ver = r.get_json().get("version") if r.status_code == 200 else None
-check("version endpoint", r.status_code == 200 and ver and ver != "…", r.get_json())
+check("version endpoint", r.status_code == 200 and ver and ver != "…", str(r.get_json()))
+check("version fallback is dev locally", ver == "dev", str(ver))
 r = client.get("/")
 check("footer shows version + copyright",
       r.status_code == 200 and "T-Systems International GmbH" in r.get_data(as_text=True)

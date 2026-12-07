@@ -62,3 +62,7 @@ jobs:
           sbom: false
           build-args: |
             ARTIFACTORY_URL=${{ secrets.ARTIFACTORY_URL }}
+            # Bakes the release version into the image (UI footer). On a tag
+            # push this is the tag's semver (e.g. v0.1.0 -> 0.1.0); for
+            # release events without a semver tag it falls back to "dev".
+            APP_VERSION=${{ steps.meta.outputs.version || 'dev' }}
