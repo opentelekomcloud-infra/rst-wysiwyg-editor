@@ -46,7 +46,8 @@ Environment variables: `RST_EDITOR_PORT` (default 8000), `RST_EDITOR_HOST`
 (default 127.0.0.1), `RST_WORK_ROOT` (clone cache, default `src/work`),
 `RST_WORK_DIR_TTL` (seconds a work dir may sit idle before the background
 reaper deletes it, default 7200 = 2h), `RST_WORK_DIR_REAP_INTERVAL` (how often
-the reaper scans, default 3600 = 1h).
+the reaper scans, default 3600 = 1h), `RST_APP_VERSION` (UI footer version,
+set at image build via the `APP_VERSION` build arg; local runs show `dev`).
 
 ## Run tests
 

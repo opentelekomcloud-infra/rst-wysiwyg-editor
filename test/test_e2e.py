@@ -704,6 +704,19 @@ r = client.get("/api/work-root")
 check("work-root endpoint", r.status_code == 200 and os.path.isabs(r.get_json()["work_root"]),
       r.get_json())
 
+# /api/version returns the release version; the UI footer carries it + copyright.
+# Local / dev runs (no build arg) report "dev"; Docker images get the tag via
+# the APP_VERSION build arg (RST_APP_VERSION env).
+r = client.get("/api/version")
+ver = r.get_json().get("version") if r.status_code == 200 else None
+check("version endpoint", r.status_code == 200 and ver and ver != "…", str(r.get_json()))
+check("version fallback is dev locally", ver == "dev", str(ver))
+r = client.get("/")
+check("footer shows version + copyright",
+      r.status_code == 200 and "T-Systems International GmbH" in r.get_data(as_text=True)
+      and 'id="app-version"' in r.get_data(as_text=True),
+      r.get_data(as_text=True)[:80])
+
 # work_root is a valid config key (client-side now; no server persistence).
 import config_io as _ci
 check("work_root in CONFIG_KEYS", "work_root" in _ci.CONFIG_KEYS)

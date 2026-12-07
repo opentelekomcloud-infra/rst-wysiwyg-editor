@@ -26,6 +26,11 @@ import importer
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, static_folder=os.path.join(BASE_DIR, "static"))
 
+# Release version shown in the UI footer. Baked into the image at build time
+# (Dockerfile: ARG APP_VERSION -> RST_APP_VERSION env); local / dev runs
+# without a build arg fall back to "dev".
+APP_VERSION = os.environ.get("RST_APP_VERSION", "dev")
+
 # In-memory registry of open repos: repo_id -> GitRepo.
 _REPOS = {}
 
@@ -194,6 +199,11 @@ def _norm_mode(raw):
 @app.route("/")
 def index():
     return send_from_directory(os.path.join(BASE_DIR, "static"), "index.html")
+
+
+@app.route("/api/version")
+def api_version():
+    return jsonify({"version": APP_VERSION})
 
 
 # ------------------------------------------------------------------- preview

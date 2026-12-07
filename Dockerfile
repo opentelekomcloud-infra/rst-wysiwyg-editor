@@ -10,6 +10,10 @@
 #   # (or from an env var: ARTIFACTORY_URL=<your-registry> docker build --build-arg ARTIFACTORY_URL ...)
 #   docker run --rm -p 8000:8000 -v rst-work:/work rst-wysiwyg-editor
 #
+# The release version shown in the UI footer is a build arg (default "dev");
+# the tag/release CI job passes the tag name automatically:
+#   docker build --build-arg ARTIFACTORY_URL=<your-registry> --build-arg APP_VERSION=0.1.0 -t rst-wysiwyg-editor .
+#
 # Need a different base (e.g. the public python:3.13-slim)? Pass
 # --build-arg BASE=<image> — it takes precedence over ARTIFACTORY_URL.
 
@@ -20,10 +24,14 @@ FROM ${BASE}
 #  reference format" — that is the intended signal: pass --build-arg
 #  ARTIFACTORY_URL=<your-registry>, or override the whole base with
 #  --build-arg BASE=<image>.)
+# Release version displayed in the UI footer. CI (tag/release build) passes
+# the tag name; local/branch builds default to "dev".
+ARG APP_VERSION=dev
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    RST_WORK_ROOT=/work
+    RST_WORK_ROOT=/work \
+    RST_APP_VERSION=${APP_VERSION}
 
 # System dependencies (Debian trixie: python3 = 3.13, git, pandoc).
 # emf2svg provides the `emf2svg-conv` tool used to preview EMF metafiles

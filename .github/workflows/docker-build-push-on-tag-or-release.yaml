@@ -60,5 +60,11 @@ jobs:
           push: true
           provenance: false
           sbom: false
+          # Bakes the release version into the image (UI footer). On a tag
+          # push this is the tag's semver (v0.1.0 -> 0.1.0). NOTE: `#` lines
+          # inside build-args are literal text (not YAML comments), so they
+          # stay above the key. A non-semver tag yields meta.outputs.version =
+          # "sha-<hash>", so the footer would show that, not "dev".
           build-args: |
             ARTIFACTORY_URL=${{ secrets.ARTIFACTORY_URL }}
+            APP_VERSION=${{ steps.meta.outputs.version || 'dev' }}

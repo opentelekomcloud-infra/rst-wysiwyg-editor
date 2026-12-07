@@ -362,6 +362,7 @@ still **Commit** and **Push** (and open a PR) as normal.
 | `RST_WORK_ROOT`       | `<app>/work`     | Default where clones are cached (override via the UI Working directory field) |
 | `RST_WORK_DIR_TTL`    | `7200` (2 h)     | How long a cloned work dir may sit idle before the background reaper deletes it |
 | `RST_WORK_DIR_REAP_INTERVAL` | `3600` (1 h) | How often the reaper scans for idle work dirs |
+| `RST_APP_VERSION`     | `dev`            | Release version shown in the UI footer. Set at **image build time** via the `APP_VERSION` build arg (the tag/release CI job passes the tag's semver); the env var is baked into the image. Local / dev runs show `dev`. |
 | `http_proxy` / `https_proxy` | *(your env)*  | Used for GitHub/Gitea API calls if no proxy is set in the UI |
 
 ### Corporate networks / proxies
