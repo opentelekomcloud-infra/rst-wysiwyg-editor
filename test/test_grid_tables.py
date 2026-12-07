@@ -258,6 +258,22 @@ with tempfile.TemporaryDirectory() as td:
           "1 First item" in importer._remove_word_toc(toc_one),
           importer._remove_word_toc(toc_one))
 
+    # Guard: a SINGLE matching entry (with a page number) followed by a
+    # heading is still not a TOC (the entries >= 2 guard).
+    toc_one_page = "Contents\n========\n\n1 First item 5\n\nBody\n====\n\ntext\n"
+    check("toc: one matching entry + heading kept",
+          "1 First item 5" in importer._remove_word_toc(toc_one_page)
+          and "Body" in importer._remove_word_toc(toc_one_page),
+          importer._remove_word_toc(toc_one_page))
+
+    # Guard: letter-less entries (no A-Za-z in the title, so the lookahead
+    # rejects them) are not TOC entries -> block kept whole.
+    toc_letters = "Contents\n========\n\n1.2 9\n\n1.3 10\n\nBody\n====\n\ntext\n"
+    check("toc: letter-less entries kept",
+          "1.2 9" in importer._remove_word_toc(toc_letters)
+          and "1.3 10" in importer._remove_word_toc(toc_letters),
+          importer._remove_word_toc(toc_letters))
+
     # Underlined TOC title variant.
     toc_ul = "Body before\n\nContents\n========\n\n1 A 2\n\n2 B 5\n\nAfter\n-----\n\nx\n"
     toc_ul_out = importer._remove_word_toc(toc_ul)
